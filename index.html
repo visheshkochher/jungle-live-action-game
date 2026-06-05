@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Maneater of Kumali — A Live Jungle Crime Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f2e4c0;
+    --parchment-dark: #e0cc9a;
+    --parchment-light: #faf3e0;
+    --ink: #1e120a;
+    --ink-faded: #3d2b1a;
+    --jungle: #1a3020;
+    --jungle-mid: #2c5038;
+    --jungle-light: #4a7c59;
+    --blood: #7a1a1a;
+    --gold: #9a7a25;
+    --gold-light: #c9a84c;
+    --shadow: rgba(10,5,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0d1a10;
+    font-family: 'IM Fell English', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(30,60,30,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(20,50,25,0.3) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  .page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ---- COVER ---- */
+  .cover {
+    background: var(--jungle);
+    border: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 50px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0;
+    box-shadow: 0 0 60px rgba(0,0,0,0.9), inset 0 0 80px rgba(0,0,0,0.4);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(200,168,76,0.3);
+    pointer-events: none;
+  }
+
+  .jungle-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to top, #0d1a10 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  .jungle-trees {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Cpath d='M0,200 L0,120 Q20,80 40,100 Q60,60 80,80 Q100,40 120,60 L120,200Z' fill='%230d2010'/%3E%3Cpath d='M100,200 L100,100 Q130,50 160,80 Q180,30 210,60 L210,200Z' fill='%230a1a0d'/%3E%3Cpath d='M200,200 L200,110 Q230,60 260,90 Q280,40 310,70 L310,200Z' fill='%230d2010'/%3E%3Cpath d='M300,200 L300,90 Q340,40 370,75 Q390,20 420,55 L420,200Z' fill='%230a1a0d'/%3E%3Cpath d='M680,200 L680,90 Q720,35 750,70 Q770,15 800,55 L800,200Z' fill='%230d2010'/%3E%3Cpath d='M780,200 L780,110 Q810,55 840,85 Q860,30 890,65 L890,200Z' fill='%230a1a0d'/%3E%3Cpath d='M870,200 L870,100 Q900,50 930,80 Q950,30 980,65 L1000,200Z' fill='%230d2010'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+  }
+
+  .paw-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .paw { font-size: 18px; color: var(--blood); }
+
+  .cover-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 900;
+    color: var(--parchment);
+    line-height: 1.05;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8), 0 0 40px rgba(150,100,20,0.3);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .cover-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--parchment-dark);
+    margin-bottom: 30px;
+    opacity: 0.85;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 20px auto;
+    max-width: 400px;
+  }
+  .cover-divider-line { flex: 1; height: 1px; background: var(--gold); opacity: 0.5; }
+  .cover-divider-icon { color: var(--gold); font-size: 18px; }
+
+  .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+
+  .meta-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+
+  .meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--parchment);
+  }
+
+  /* ---- TABS ---- */
+  .tabs-wrapper {
+    background: var(--parchment);
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #f5e9c8 0%, #ede0b5 40%, #f0e3bd 70%, #e8d9a8 100%);
+  }
+
+  .tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink-faded);
+    background: var(--jungle);
+    gap: 0;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 12px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: rgba(220,195,130,0.6);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border-right: 1px solid rgba(200,165,75,0.15);
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--gold-light); background: rgba(255,255,255,0.05); }
+
+  .tab-btn.active {
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 700;
+    position: relative;
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--parchment);
+  }
+
+  .tab-panel { display: none; padding: 40px; }
+  .tab-panel.active { display: block; }
+
+  /* ---- TYPOGRAPHY ---- */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--jungle);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--jungle-mid);
+    margin-bottom: 8px;
+    margin-top: 24px;
+  }
+
+  h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+
+  p { line-height: 1.8; margin-bottom: 14px; font-size: 15px; color: var(--ink-faded); }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 0.8;
+    color: var(--blood);
+    margin-right: 6px;
+    margin-top: 6px;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .section-divider hr { flex: 1; border: none; border-top: 1px solid rgba(100,70,20,0.3); }
+  .section-divider span { color: var(--gold); font-size: 14px; opacity: 0.7; }
+
+  .stamp {
+    display: inline-block;
+    border: 2px solid var(--blood);
+    color: var(--blood);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    transform: rotate(-2deg);
+    opacity: 0.7;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ---- LORE PANEL ---- */
+  .lore-pullquote {
+    background: var(--jungle);
+    color: var(--parchment);
+    padding: 24px 30px;
+    margin: 24px 0;
+    border-left: 4px solid var(--gold);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .lore-pullquote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px; left: 12px;
+    line-height: 1;
+  }
+
+  .lore-pullquote cite {
+    display: block;
+    font-style: normal;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    margin-top: 10px;
+    opacity: 0.8;
+  }
+
+  /* ---- ROLE CARDS ---- */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .role-card {
+    border: 1px solid;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .role-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  .role-card.hunter { border-color: var(--jungle-mid); background: rgba(42,80,55,0.08); }
+  .role-card.maneater { border-color: var(--blood); background: rgba(122,26,26,0.08); }
+  .role-card.neutral { border-color: var(--gold); background: rgba(154,122,37,0.08); }
+
+  .role-card-faction {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hunter .role-card-faction { color: var(--jungle-mid); }
+  .maneater .role-card-faction { color: var(--blood); }
+  .neutral .role-card-faction { color: var(--gold); }
+
+  .role-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .role-card-subtitle {
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faded);
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+
+  .role-ability {
+    background: rgba(0,0,0,0.06);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-left: 2px solid;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .hunter .role-ability { border-color: var(--jungle-light); }
+  .maneater .role-ability { border-color: var(--blood); }
+  .neutral .role-ability { border-color: var(--gold); }
+
+  .ability-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    border-radius: 1px;
+  }
+
+  .tag-night { background: #1a1a2e; color: #a0b0e0; }
+  .tag-day { background: #3a2a00; color: #e0c060; }
+  .tag-once { background: #2a0a0a; color: #e08080; }
+  .tag-passive { background: #0a2a0a; color: #80c080; }
+
+  .role-count {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: rgba(0,0,0,0.3);
+  }
+
+  /* ---- FACTION HEADER ---- */
+  .faction-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    margin-top: 30px;
+  }
+
+  .faction-header.hunters-side { background: var(--jungle); border-left: 4px solid var(--jungle-light); }
+  .faction-header.maneaters-side { background: var(--blood); border-left: 4px solid #e06060; }
+
+  .faction-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--parchment);
+  }
+
+  .faction-header-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(240,225,185,0.75);
+    margin-top: 2px;
+  }
+
+  .faction-win {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .faction-win-label {
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: rgba(240,220,160,0.5);
+    text-transform: uppercase;
+  }
+
+  .faction-win-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* ---- SCHEDULE ---- */
+  .schedule-day {
+    margin-bottom: 30px;
+    border: 1px solid rgba(100,70,20,0.25);
+    overflow: hidden;
+  }
+
+  .schedule-day-header {
+    background: var(--jungle);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .day-number {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--parchment);
+  }
+
+  .day-mood {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(230,210,160,0.6);
+    text-align: right;
+  }
+
+  .schedule-blocks {
+    padding: 0;
+  }
+
+  .time-block {
+    display: flex;
+    border-bottom: 1px solid rgba(100,70,20,0.15);
+    min-height: 70px;
+  }
+
+  .time-block:last-child { border-bottom: none; }
+
+  .time-block-time {
+    width: 110px;
+    flex-shrink: 0;
+    padding: 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(100,70,20,0.2);
+  }
+
+  .time-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  .time-icon { font-size: 20px; margin-bottom: 4px; }
+
+  .time-block-content {
+    padding: 14px 20px;
+    flex: 1;
+  }
+
+  .time-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .time-block-desc {
+    font-size: 13px;
+    color: var(--ink-faded);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .time-block.night-block { background: rgba(10,5,0,0.06); }
+  .time-block.night-block .time-label { color: #7090c0; }
+  .time-block.alert-block { background: rgba(122,26,26,0.06); }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+
+  .bullet-list li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+    font-size: 14px;
+    color: var(--ink-faded);
+    line-height: 1.6;
+  }
+
+  .bullet-list li::before {
+    content: '🐾';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* ---- RULES ---- */
+  .rules-section {
+    background: rgba(0,0,0,0.04);
+    border: 1px solid rgba(100,70,20,0.2);
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .rules-section h3 { margin-top: 0; }
+
+  .vote-box {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .vote-option {
+    flex: 1;
+    min-width: 150px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid;
+  }
+
+  .vote-option.guilty { border-color: var(--blood); background: rgba(122,26,26,0.08); }
+  .vote-option.innocent { border-color: var(--jungle-mid); background: rgba(42,80,55,0.08); }
+
+  .vote-stone {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .vote-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .guilty .vote-label { color: var(--blood); }
+  .innocent .vote-label { color: var(--jungle-mid); }
+
+  .info-box {
+    background: var(--jungle);
+    color: var(--parchment);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 3px solid var(--gold);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .info-box strong { color: var(--gold-light); font-style: normal; }
+
+  .player-count-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+
+  .player-count-table th {
+    background: var(--jungle);
+    color: var(--parchment);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .player-count-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(100,70,20,0.15);
+    color: var(--ink-faded);
+  }
+
+  .player-count-table tr:nth-child(even) td { background: rgba(0,0,0,0.04); }
+
+  /* ---- PROPS ---- */
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .prop-item {
+    border: 1px solid rgba(100,70,20,0.3);
+    padding: 16px;
+    background: rgba(255,255,255,0.4);
+  }
+
+  .prop-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+
+  .prop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .prop-desc {
+    font-size: 12px;
+    color: var(--ink-faded);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ---- GM NOTES ---- */
+  .gm-note {
+    background: #fffbf0;
+    border: 1px dashed rgba(100,70,20,0.4);
+    padding: 16px 20px;
+    margin: 14px 0;
+    position: relative;
+  }
+
+  .gm-note::before {
+    content: '✎ GM NOTE';
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    position: absolute;
+    top: -9px; left: 12px;
+    background: #fffbf0;
+    padding: 0 6px;
+  }
+
+  .event-card {
+    border: 1px solid var(--gold);
+    padding: 14px 16px;
+    margin: 10px 0;
+    background: rgba(154,122,37,0.06);
+  }
+
+  .event-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .event-card-effect {
+    font-size: 13px;
+    color: var(--ink-faded);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ---- PRINTABLE CARDS ---- */
+  .print-section {
+    margin-top: 30px;
+  }
+
+  .card-print-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .print-card {
+    border: 2px solid var(--ink);
+    padding: 18px;
+    min-height: 160px;
+    position: relative;
+    background: var(--parchment-light);
+    page-break-inside: avoid;
+  }
+
+  .print-card-back {
+    background: var(--jungle);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--parchment);
+  }
+
+  .print-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .print-card-faction {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+
+  .print-card-ability {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-faded);
+    margin-bottom: 0;
+  }
+
+  .print-card-secret {
+    position: absolute;
+    bottom: 10px; right: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: rgba(0,0,0,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ---- ACCORDION ---- */
+  .accordion-item { border-bottom: 1px solid rgba(100,70,20,0.2); }
+
+  .accordion-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 0;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--jungle);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 0.2s;
+  }
+
+  .accordion-btn:hover { color: var(--blood); }
+
+  .accordion-btn .chevron {
+    font-size: 12px;
+    transition: transform 0.25s;
+    color: var(--gold);
+  }
+
+  .accordion-btn.open .chevron { transform: rotate(180deg); }
+
+  .accordion-content {
+    display: none;
+    padding: 0 0 20px 0;
+  }
+
+  .accordion-content.open { display: block; }
+
+  /* ---- NIGHT ACTIONS FLOW ---- */
+  .night-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+    position: relative;
+  }
+
+  .night-flow::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--jungle), var(--blood), var(--jungle));
+    opacity: 0.3;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0 12px 50px;
+    position: relative;
+  }
+
+  .flow-step-num {
+    position: absolute;
+    left: 10px;
+    width: 22px; height: 22px;
+    background: var(--jungle);
+    color: var(--parchment);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    top: 14px;
+  }
+
+  .flow-step-content { flex: 1; }
+
+  .flow-step-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .flow-step-desc {
+    font-size: 13px;
+    color: var(--ink-faded);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .tab-panel { padding: 24px 20px; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .tab-btn { font-size: 9px; padding: 10px 10px; }
+    .cover { padding: 36px 24px 30px; }
+    .faction-header { flex-wrap: wrap; }
+    .faction-win { margin-left: 0; text-align: left; }
+    .time-block { flex-direction: column; }
+    .time-block-time { width: auto; flex-direction: row; gap: 8px; padding: 10px 16px; border-right: none; border-bottom: 1px solid rgba(100,70,20,0.15); justify-content: flex-start; }
+  }
+
+  @media print {
+    body { background: white; }
+    .tab-nav, .cover { display: none; }
+    .tab-panel { display: block !important; }
+    .tabs-wrapper { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="jungle-trees"></div>
+    <div class="jungle-silhouette"></div>
+    <div class="paw-row" style="position:relative;z-index:2;">
+      <span class="paw">🐾</span><span class="paw">🐾</span><span class="paw">🐾</span>
+    </div>
+    <div class="cover-eyebrow" style="position:relative;z-index:2;">A Live-Action Social Deduction Game</div>
+    <div class="cover-title">The Maneater<br>of <em>Kumali</em></div>
+    <div class="cover-subtitle">Inspired by the Legends of Jim Corbett's Kumaon Hills</div>
+    <div class="cover-divider" style="position:relative;z-index:2;">
+      <div class="cover-divider-line"></div>
+      <div class="cover-divider-icon">🌿</div>
+      <div class="cover-divider-line"></div>
+    </div>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <span class="meta-label">Players</span>
+        <span class="meta-value">8 – 18</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">3 – 4 Days</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Setting</span>
+        <span class="meta-value">Jungle Camp</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Era</span>
+        <span class="meta-value">1920s India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrapper">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'lore')">📜 The Story</button>
+      <button class="tab-btn" onclick="switchTab(this,'roles')">🐯 Roles</button>
+      <button class="tab-btn" onclick="switchTab(this,'schedule')">📅 Schedule</button>
+      <button class="tab-btn" onclick="switchTab(this,'rules')">⚖️ Rules</button>
+      <button class="tab-btn" onclick="switchTab(this,'props')">🎒 Props & Setup</button>
+      <button class="tab-btn" onclick="switchTab(this,'gm')">🗺️ GM Guide</button>
+    </div>
+
+    <!-- TAB: LORE -->
+    <div id="tab-lore" class="tab-panel active">
+      <h4>The Setting</h4>
+      <h2>A Camp Divided by Blood</h2>
+      <div class="section-divider"><hr><span>🌿</span><hr></div>
+
+      <p class="drop-cap">It is the winter of 1923. Deep in the Kumaon foothills, where the sal forests press close against the traveller's path, a hunting party has made camp near the village of Kumali. You have come from Nainital, from Almora, from Calcutta — some of you celebrated hunters, some servants of the Crown, some simply curious souls drawn by the thrill of the jungle.</p>
+
+      <p>But Kumali is in the grip of terror. A maneater — whether tiger or leopard, no one can agree — has claimed seventeen lives in six months. The villages are bolted at sundown. The forest guards walk in pairs. And now, impossibly, the kills continue <em>inside the camp itself</em>.</p>
+
+      <div class="lore-pullquote">
+        The man-eater does not kill out of hunger alone. It kills because it has learned that man is not dangerous — because someone in the camp has made it so.
+        <cite>— Reconstructed from the field notes of Commissioner H.P. Stokes, 1923</cite>
+      </div>
+
+      <p>Word reaches the camp of something worse: a network of <strong>poachers</strong> has been protecting the maneater. They divert the hunters away from its territory, hide its pugmarks, and silence those who come too close. The beast itself may be a legend — or a man who has become one.</p>
+
+      <h3>The Central Mystery</h3>
+      <p>Hidden among your fellow campers are one or two members of the <strong>Poachers' Ring</strong> — and the Maneater itself, playing a human role by day. By night, they strike. The rest of you — villagers, hunters, trackers, and officers — must unmask them before the camp is left without enough people to mount a final hunt.</p>
+
+      <div class="info-box">
+        <strong>The Game in One Sentence:</strong> By day, debate and vote to banish suspects from camp. By night, the Maneater and Poachers secretly eliminate players. The Hunters win when all Maneater-faction players are banished; the Maneater wins by surviving to the final morning — or by outnumbering the Hunters.
+      </div>
+
+      <h3>Tone & Atmosphere</h3>
+      <ul class="bullet-list">
+        <li>Stay in character as much as possible. Use period-appropriate language and your colonial-era persona.</li>
+        <li>The game is meant to feel like a Corbett novel — tense investigation by day, eerie dread by night.</li>
+        <li>Physical locations in your camp become <em>in-game locations</em>: the fire pit is the Panchayat Ground; the dining area is the Mess Tent; your sleeping area is the Camp.</li>
+        <li>Every player receives a sealed Role Envelope on Day 1 morning. Do <em>not</em> reveal your role unless your ability or a game event requires it.</li>
+      </ul>
+    </div>
+
+    <!-- TAB: ROLES -->
+    <div id="tab-roles" class="tab-panel">
+      <h4>Characters of Kumali</h4>
+      <h2>Roles & Abilities</h2>
+      <div class="section-divider"><hr><span>🐾</span><hr></div>
+
+      <!-- Hunters Faction -->
+      <div class="faction-header hunters-side">
+        <div>
+          <div class="faction-header-title">🌿 The Hunters' Camp</div>
+          <div class="faction-header-desc">Shikaris, villagers, officers, and trackers — united by survival</div>
+        </div>
+        <div class="faction-win">
+          <div class="faction-win-label">Win Condition</div>
+          <div class="faction-win-text">All Maneater-faction players banished</div>
+        </div>
+      </div>
+
+      <div class="roles-grid">
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Great Shikari</div>
+          <div class="role-card-subtitle">"The hunter who has read every pugmark"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-night">Night</span><br>
+            Each night, secretly submit one player's name to the GM. The GM tells you at dawn: <em>Hunter's Camp</em> or <em>Maneater's Ring</em> — nothing more.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">The closest role to Jim Corbett himself. Your investigations are your greatest weapon.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Forest Guard</div>
+          <div class="role-card-subtitle">"He patrols the dark perimeter"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-night">Night</span><br>
+            Each night, name one player you wish to guard. If the Maneater targets that player tonight, the kill is <em>thwarted</em>. You may not guard the same person two nights running.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">You cannot guard yourself. The Maneater does not learn who you guarded.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Village Mukhiya</div>
+          <div class="role-card-subtitle">"The headman calls a reckoning"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-once">Once Per Game</span><br>
+            At any moment during an evening session, you may call an <strong>Emergency Panchayat</strong>. All activity halts; an immediate accusation and vote is conducted against one player you name.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">Use this power wisely — it bypasses the normal daily vote limit.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Tracker</div>
+          <div class="role-card-subtitle">"He reads the ground like a book"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-day">Day</span><br>
+            Once per day, you may approach the GM and name a location in the camp. The GM reveals one hidden <strong>Clue Token</strong> from that location (if any exist). Clues may reveal movement, alibis, or role hints.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">You receive clues in private. What you do with them is your choice.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Vaidya</div>
+          <div class="role-card-subtitle">"The jungle healer who defies death"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-once">Once Per Game</span><br>
+            When a player is eliminated, you may immediately declare <em>"I can save them!"</em> That player returns as a <strong>Ghost</strong>: they cannot speak aloud in debates, only pass written notes, but retain their vote and night action.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">The Ghost's identity is revealed. Use this to keep a key ally in play.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Journalist</div>
+          <div class="role-card-subtitle">"His pen is mightier than any rifle"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-day">Day</span><br>
+            Each morning, publish an anonymous <strong>Gazette Note</strong> — a handwritten accusation posted on the notice board. You may name one suspect. If that player is later confirmed Maneater-faction, you learn one additional piece of GM information.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">If you publicly accuse 3 innocent players, you lose your vote for one round.</p>
+        </div>
+
+        <div class="role-card hunter">
+          <div class="role-count">Remaining players</div>
+          <div class="role-card-faction">🌿 Hunter's Camp</div>
+          <div class="role-card-name">The Villager</div>
+          <div class="role-card-subtitle">"The people of Kumali"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-passive">Passive</span><br>
+            No special ability. Your power lies in <strong>your voice</strong> — debate, persuade, and vote at the Panchayat. Read people. The Maneater fears the crowd.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">Most players will be villagers. The fate of Kumali rests on your collective judgment.</p>
+        </div>
+
+      </div>
+
+      <!-- Maneater Faction -->
+      <div class="faction-header maneaters-side" style="margin-top:36px;">
+        <div>
+          <div class="faction-header-title">🐯 The Maneater's Ring</div>
+          <div class="faction-header-desc">The beast and those who enable its terror — hidden in plain sight</div>
+        </div>
+        <div class="faction-win">
+          <div class="faction-win-label">Win Condition</div>
+          <div class="faction-win-text">Equal or outnumber Hunters by final morning</div>
+        </div>
+      </div>
+
+      <div class="roles-grid">
+
+        <div class="role-card maneater">
+          <div class="role-count">1 player</div>
+          <div class="role-card-faction">🐯 Maneater's Ring</div>
+          <div class="role-card-name">The Maneater</div>
+          <div class="role-card-subtitle">"Man-eater by night, one of us by day"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-night">Night</span><br>
+            Each night, secretly slip a red <strong>Kill Token</strong> (a red feather or marked pebble) under one player's sleeping-place. That player is eliminated at dawn.
+          </div>
+          <div class="role-ability">
+            <span class="ability-tag tag-once">Once Per Game</span><br>
+            <strong>Phantom Strike:</strong> Perform two kills in one night. Both tokens must be delivered before dawn.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">You know your Poacher allies. Coordinate secretly. During the day, act entirely innocent — argue, vote, even accuse fellow Maneater members to divert suspicion.</p>
+        </div>
+
+        <div class="role-card maneater">
+          <div class="role-count">1–2 players</div>
+          <div class="role-card-faction">🐯 Maneater's Ring</div>
+          <div class="role-card-name">The Poacher</div>
+          <div class="role-card-subtitle">"He covers the tracks that would betray the beast"</div>
+          <div class="role-ability">
+            <span class="ability-tag tag-night">Night</span><br>
+            Once per night, submit one player's name to the GM as your <strong>Cover Target</strong>. If the Great Shikari investigates that player tonight, they receive a false result: <em>Hunter's Camp</em>.
+          </div>
+          <div class="role-ability">
+            <span class="ability-tag tag-once">Once Per Game</span><br>
+            <strong>Remove Evidence:</strong> Secretly remove one Clue Token from any location before the Tracker can find it.
+          </div>
+          <p style="font-size:12px;margin:8px 0 0;color:var(--ink-faded);">You know the Maneater's identity. The Maneater does not automatically know yours — you must find a way to signal each other on Day 1.</p>
+        </div>
+
+      </div>
+
+      <!-- Scale Table -->
+      <h3 style="margin-top:32px;">Role Distribution by Player Count</h3>
+      <table class="player-count-table">
+        <thead>
+          <tr>
+            <th>Players</th>
+            <th>Maneater</th>
+            <th>Poachers</th>
+            <th>Special Hunters</th>
+            <th>Villagers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>1</td><td>1</td><td>3 (Shikari, Guard, Mukhiya)</td><td>3</td></tr>
+          <tr><td>10</td><td>1</td><td>1</td><td>4 (+ Tracker)</td><td>4</td></tr>
+          <tr><td>12</td><td>1</td><td>2</td><td>5 (+ Vaidya)</td><td>4</td></tr>
+          <tr><td>14</td><td>1</td><td>2</td><td>6 (+ Journalist)</td><td>5</td></tr>
+          <tr><td>16–18</td><td>1</td><td>2–3</td><td>All 6 specials</td><td>6–7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB: SCHEDULE -->
+    <div id="tab-schedule" class="tab-panel">
+      <h4>The Retreat Timeline</h4>
+      <h2>Day-by-Day Schedule</h2>
+      <div class="section-divider"><hr><span>🗓</span><hr></div>
+      <p style="margin-bottom:24px;">This schedule assumes a 3-night retreat (arriving Day 1, departing Day 4 morning). Each <strong>Evening Session</strong> is the core game meeting; the rest of the day is free investigation time.</p>
+
+      <!-- DAY 0 / ARRIVAL -->
+      <div class="schedule-day">
+        <div class="schedule-day-header">
+          <div>
+            <div class="day-number">Day Zero</div>
+            <div class="day-title">Arrival at Kumali Camp</div>
+          </div>
+          <div class="day-mood">The forest is silent.<br>Something watches.</div>
+        </div>
+        <div class="schedule-blocks">
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">🌅</span><span class="time-label">Afternoon</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Arrival & Camp Setup</div>
+              <p class="time-block-desc">Players arrive and settle in. The GM prepares the camp: hide Clue Tokens, set up the Notice Board, and arrange the fire-pit Panchayat area. No game play yet.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">🌇</span><span class="time-label">Dusk</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The Opening Ceremony</div>
+              <p class="time-block-desc">GM reads aloud <em>The Commissioner's Despatch</em> — the in-world letter establishing the crisis. Role Envelopes are distributed privately. Players read their roles alone and in secret. No discussions yet.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🌙</span><span class="time-label">Night 0</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The First Night — No Kill</div>
+              <p class="time-block-desc">The Maneater's Ring submits a coordination note to the GM to confirm they know each other (they slip a note reading "The pugmarks are clear" under the GM's door). No kills on Night 0 — only establishment. Ordinary socialising encouraged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="schedule-day">
+        <div class="schedule-day-header">
+          <div>
+            <div class="day-number">Day One</div>
+            <div class="day-title">Blood on the Ground</div>
+          </div>
+          <div class="day-mood">Who was found<br>at the forest edge?</div>
+        </div>
+        <div class="schedule-blocks">
+          <div class="time-block alert-block">
+            <div class="time-block-time"><span class="time-icon">🌄</span><span class="time-label">Dawn</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">First Kill Revealed</div>
+              <p class="time-block-desc">GM announces: <em>"The maneater has struck."</em> One player discovers a red Kill Token under their sleeping place. That player is now <strong>eliminated</strong> — they become a <em>Ghost Witness</em> and receive their ghost instructions from the GM.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">☀️</span><span class="time-label">Morning</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Free Investigation</div>
+              <p class="time-block-desc">Players explore freely. The Tracker may use their daily ability. Clue Tokens may be found. Informal alliances form. The Journalist may write and post their first Gazette Note on the Notice Board.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">🌤️</span><span class="time-label">Afternoon</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The Afternoon Round</div>
+              <p class="time-block-desc">A second window for clue-finding and private conversation. The GM may introduce an <strong>Event Card</strong> (see GM tab) at this time — read it aloud to all players at the fire.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🔥</span><span class="time-label">Evening</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The First Panchayat</div>
+              <p class="time-block-desc">All living players gather at the fire. Open debate begins. Any player may accuse any other. After 30–45 minutes, a formal accusation is made, then a <strong>Pebble Vote</strong>. If a majority vote black (guilty), the accused is banished and reveals their role card.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🌙</span><span class="time-label">Night 1</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Night Actions</div>
+              <p class="time-block-desc">All night actions submitted to GM by written note under the GM's door before a declared curfew time (e.g. 11pm). The Maneater delivers a Kill Token. The Forest Guard protects one player. The Great Shikari investigates one player. The Poacher may cover one target.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="schedule-day">
+        <div class="schedule-day-header">
+          <div>
+            <div class="day-number">Day Two</div>
+            <div class="day-title">The Net Tightens</div>
+          </div>
+          <div class="day-mood">Suspicion has become<br>something sharper.</div>
+        </div>
+        <div class="schedule-blocks">
+          <div class="time-block alert-block">
+            <div class="time-block-time"><span class="time-icon">🌄</span><span class="time-label">Dawn</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Night Results</div>
+              <p class="time-block-desc">GM announces whether a kill succeeded or was thwarted. The Great Shikari privately receives their investigation result. The camp reassembles with new information — and new fear.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">☀️</span><span class="time-label">Morning</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Free Investigation & Ghost Notes</div>
+              <p class="time-block-desc">Ghost Witnesses may pass written notes to living players. The Tracker investigates a location. A second round of Gazette Notes may be published. New Clue Tokens have been seeded overnight by the GM.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🔥</span><span class="time-label">Evening</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The Second Panchayat</div>
+              <p class="time-block-desc">Second full debate and Pebble Vote. Tension is higher. The Vaidya may use their revival ability if a valued Hunter was eliminated. The Mukhiya may call an Emergency Panchayat if they have not already.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🌙</span><span class="time-label">Night 2</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Night Actions — Danger Peaks</div>
+              <p class="time-block-desc">The Maneater may use <strong>Phantom Strike</strong> if they haven't yet. All other night actions proceed as normal. The Poacher may Remove Evidence (once-per-game) if useful.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="schedule-day">
+        <div class="schedule-day-header">
+          <div>
+            <div class="day-number">Day Three</div>
+            <div class="day-title">The Final Hunt</div>
+          </div>
+          <div class="day-mood">One side will not<br>leave the forest.</div>
+        </div>
+        <div class="schedule-blocks">
+          <div class="time-block alert-block">
+            <div class="time-block-time"><span class="time-icon">🌄</span><span class="time-label">Dawn</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Night Results & Win Check</div>
+              <p class="time-block-desc">GM announces all kills. <strong>Win condition is checked</strong>: if the Maneater's Ring equals or outnumbers remaining Hunters, the Maneater wins immediately. If only one Maneater faction member remains, Hunters win if they can identify them today.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">☀️</span><span class="time-label">Morning</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">Last Investigation Window</div>
+              <p class="time-block-desc">Final clue-hunting. All remaining Clue Tokens are findable. Ghosts may send one final collective note to the living. Players who have held back information should now reveal it — for the good of the camp.</p>
+            </div>
+          </div>
+          <div class="time-block night-block">
+            <div class="time-block-time"><span class="time-icon">🔥</span><span class="time-label">Evening</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The Final Panchayat</div>
+              <p class="time-block-desc">The defining debate. All remaining living players may speak. Any unused special abilities (Mukhiya, Vaidya) must be declared now or lost. A final vote is cast. After the vote, <strong>all role cards are revealed</strong> and the result is announced.</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-block-time"><span class="time-icon">🥃</span><span class="time-label">Night</span></div>
+            <div class="time-block-content">
+              <div class="time-block-title">The Debrief — Out of Character</div>
+              <p class="time-block-desc">Game ends. All players come out of character. Drinks around the fire. The Maneater's Ring reveals their strategies, the Shikari reveals every investigation, and great moments are shared. This debrief is as important as the game itself.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: RULES -->
+    <div id="tab-rules" class="tab-panel">
+      <h4>Laws of the Camp</h4>
+      <h2>Rules & Procedures</h2>
+      <div class="section-divider"><hr><span>⚖️</span><hr></div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn open" onclick="toggleAccordion(this)">
+          The Panchayat (Day Vote) <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-content open">
+          <p>Once per day (each evening), all living players gather for the Panchayat debate and vote. The process:</p>
+          <ol style="padding-left:20px;line-height:2;color:var(--ink-faded);font-size:14px;">
+            <li>Any player may <strong>make an Accusation</strong> by standing and naming a suspect.</li>
+            <li>The accused may <strong>speak in their defence</strong> for up to 2 minutes.</li>
+            <li>Any player may <strong>second the accusation</strong>. If seconded, the vote proceeds.</li>
+            <li>All living players simultaneously reveal a pebble: <strong>black = guilty, white = innocent</strong>.</li>
+            <li>A <strong>simple majority</strong> of black pebbles banishes the accused.</li>
+          </ol>
+          <div class="vote-box">
+            <div class="vote-option guilty">
+              <span class="vote-stone">🖤</span>
+              <div class="vote-label">Black Pebble — Guilty</div>
+            </div>
+            <div class="vote-option innocent">
+              <span class="vote-stone">🤍</span>
+              <div class="vote-label">White Pebble — Innocent</div>
+            </div>
+          </div>
+          <p>On a tie, the vote fails — no one is banished that evening. There is <strong>one vote per evening session</strong> (unless the Mukhiya calls an Emergency Panchayat).</p>
+          <div class="gm-note">
+            <p style="font-size:13px;margin:0;">If no one is banished in two consecutive evenings, add an <strong>Event Card</strong> to raise the pressure. The game stagnates without eliminations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          Night Actions — The Sequence <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p>After the evening Panchayat, all special-role players submit their night actions to the GM. Actions are written on slips of paper and left under the GM's door (or handed privately) before the declared curfew time.</p>
+          <div class="night-flow">
+            <div class="flow-step">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">The Poacher Covers (optional)</div>
+                <p class="flow-step-desc">The Poacher names one target for false investigation results tonight.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">2</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">The Forest Guard Protects</div>
+                <p class="flow-step-desc">The Guard names one player to protect. Must be a different player than last night.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">3</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">The Maneater Kills</div>
+                <p class="flow-step-desc">The Maneater physically places a Kill Token (red feather/pebble) under the target's sleeping place before dawn.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">4</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">The Great Shikari Investigates</div>
+                <p class="flow-step-desc">The Shikari names one player. The GM delivers the result at dawn (privately).</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num">5</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">GM Resolves All Actions</div>
+                <p class="flow-step-desc">GM checks: did the Guard protect the Maneater's target? If yes, no kill. Shikari's result is modified if the Poacher covered that target.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          Elimination & Ghost Rules <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p>When a player is eliminated (by the Maneater at night, or banished by day vote):</p>
+          <ul class="bullet-list">
+            <li>They reveal their <strong>role card</strong> only if banished by vote. Night kills do not reveal the role.</li>
+            <li>They become a <strong>Ghost Witness</strong>. They may not speak aloud in debates.</li>
+            <li>Ghosts may pass <strong>written notes</strong> to any living player (folded, no GM inspection).</li>
+            <li>Ghosts retain their night action if they had one (Shikari ghost can still investigate).</li>
+            <li>Ghosts cannot vote in the Panchayat — unless revived by the Vaidya.</li>
+            <li>The Maneater or Poacher, once eliminated, must reveal their faction at the next morning.</li>
+          </ul>
+          <div class="info-box">
+            <strong>The Vaidya's Revival:</strong> If the Vaidya saves an eliminated player, that player returns as a <em>Living Ghost</em>: their role is publicly known, they can vote, and their night actions resume. They cannot be eliminated again by the Maneater (they are already "half-dead"). They can still be banished by vote.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          Win Conditions <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p>The game ends immediately when either condition is met:</p>
+          <div class="rules-section">
+            <h3 style="color:var(--jungle-mid);">🌿 Hunters Win</h3>
+            <p>All Maneater-faction players (the Maneater and all Poachers) have been banished by vote. The camp is safe. The final morning is declared a Hunter victory.</p>
+          </div>
+          <div class="rules-section" style="background:rgba(122,26,26,0.05);border-color:rgba(122,26,26,0.2);">
+            <h3 style="color:var(--blood);">🐯 Maneater's Ring Wins</h3>
+            <p>At any dawn check, the number of living Maneater-faction players is <strong>equal to or greater than</strong> the number of living Hunter-camp players. The Maneater has dominated the camp.</p>
+            <p style="font-size:13px;">Example: 2 Maneater faction alive vs 2 Hunters alive = Maneater wins.</p>
+          </div>
+          <div class="info-box">
+            <strong>End-Game Tension:</strong> On the final morning (Day 4, departure day), if neither win condition has been met, the last Panchayat vote determines the winner. If the Hunters correctly banish the last Maneater member, they win. If they banish an innocent player, the Maneater wins by escaping.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">
+          Golden Rules & Spirit of the Game <span class="chevron">▼</span>
+        </button>
+        <div class="accordion-content">
+          <ul class="bullet-list">
+            <li><strong>You may lie freely</strong> in character about your role, your suspicions, and your night actions — except you must <em>never physically prevent</em> someone from submitting their night action note to the GM.</li>
+            <li><strong>Role cards are private.</strong> You may describe your role in words but <em>never show your role card</em> during the game (unless a rule requires it).</li>
+            <li><strong>Night actions are simultaneous.</strong> No one may follow the Maneater at night or surveil another player's physical movements after the evening session ends.</li>
+            <li><strong>Dead players do not give spoilers.</strong> Ghost Witnesses may not confirm or deny accusations directly — only communicate via written notes.</li>
+            <li><strong>The GM is final arbiter.</strong> All disputes go to the GM. Their ruling is immediate and final.</li>
+            <li><strong>Be a generous player.</strong> The goal is a thrilling story, not a win-at-all-costs competition. The best Maneaters make their eventual unmasking feel inevitable and glorious.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: PROPS -->
+    <div id="tab-props" class="tab-panel">
+      <h4>Before You Begin</h4>
+      <h2>Props, Setup & Printables</h2>
+      <div class="section-divider"><hr><span>🎒</span><hr></div>
+
+      <p>The physical props transform this from a card game into an <em>immersive jungle experience</em>. Most items are easily sourced or made at home the night before.</p>
+
+      <div class="props-grid">
+        <div class="prop-item">
+          <span class="prop-icon">📜</span>
+          <div class="prop-name">Role Envelopes</div>
+          <p class="prop-desc">One sealed envelope per player. Each contains a single Role Card (see printables below) and their secret instructions. Write the player's camp-name on the outside.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🪶</span>
+          <div class="prop-name">Kill Tokens</div>
+          <p class="prop-desc">6–8 red feathers, or small pebbles painted red, or red folded paper squares. The Maneater places one under the target's sleeping mat or tent peg at night.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">⚫</span>
+          <div class="prop-name">Voting Pebbles</div>
+          <p class="prop-desc">Each player gets two pebbles: one black (guilty) and one white (innocent). Collect smooth river stones if possible for atmosphere. Keep them in a small cloth pouch.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">📋</span>
+          <div class="prop-name">The Notice Board</div>
+          <p class="prop-desc">A corkboard, tree, or rope line where Gazette Notes and Clue announcements are pinned. Place it in a central, always-visible camp location.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🔍</span>
+          <div class="prop-name">Clue Tokens</div>
+          <p class="prop-desc">12–16 small folded notes hidden around camp at the start of each day. Contain partial alibis, footprint descriptions, overheard conversations, and role hints. See GM tab for examples.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">📰</span>
+          <div class="prop-name">Gazette Paper</div>
+          <p class="prop-desc">20–30 small squares of parchment-coloured paper (or tea-stained white paper) for Gazette Notes and private written messages. Keep a stack near the Notice Board.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🥁</span>
+          <div class="prop-name">The Signal</div>
+          <p class="prop-desc">A drum, bell, or conch shell blown by the GM to signal game events: dawn announcement (3 beats), Panchayat opening (sustained ring), night curfew (single long blow).</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🏕️</span>
+          <div class="prop-name">Location Markers</div>
+          <p class="prop-desc">Small signs naming in-game locations: "The Panchayat Ground" (fire pit), "The Mess Tent," "The Tracker's Post," "The Forest Edge." These ground the physical camp in the fiction.</p>
+        </div>
+        <div class="prop-item">
+          <span class="prop-icon">🃏</span>
+          <div class="prop-name">Event Cards</div>
+          <p class="prop-desc">5–6 printed event cards used by the GM to introduce story twists (see GM tab). Keep face-down until played. Each is read aloud to all players at the fire.</p>
+        </div>
+      </div>
+
+      <h3>The Commissioner's Despatch</h3>
+      <p>Read this aloud to open the game on Day 0 evening:</p>
+      <div class="lore-pullquote" style="font-size:15px;">
+        <em>To all members of the Kumali Hunting Party,</em><br><br>
+        It is with grave urgency that I write. The maneater of Kumali has now claimed twenty-two lives since the spring rains. We have exhausted our reserves of patience and, I confess, our confidence in conventional methods. Something or someone in this camp is enabling the beast. Three of our most experienced trackers have found evidence of interference: cleared pugmarks, disabled traps, and a pattern of kills that suggests foreknowledge of our nightly patrols.<br><br>
+        I implore you: trust no one completely. The forest does not lie, but men do. Find the maneater's ally before the maneater finds you.<br><br>
+        <cite>— Commissioner H.P. Stokes, Nainital Division, November 1923</cite>
+      </div>
+
+      <div class="print-section">
+        <h3>Printable Role Cards</h3>
+        <p>Cut these out and place each in a sealed envelope. Print on cardstock or glue to stiff paper for best effect.</p>
+        <div class="card-print-grid">
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Great Shikari</div>
+            <p class="print-card-ability"><strong>Each night:</strong> Write one player's name on a slip and leave it under the GM's door. At dawn, the GM tells you privately: "Hunter's Camp" or "Maneater's Ring."<br><br>You may share or conceal this information as you see fit.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Forest Guard</div>
+            <p class="print-card-ability"><strong>Each night:</strong> Write one player's name on a slip ("I guard: [name]") and leave it under the GM's door. If the Maneater targets that player, the kill is blocked.<br><br>You cannot guard the same person two nights in a row. You cannot guard yourself.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Village Mukhiya</div>
+            <p class="print-card-ability"><strong>Once per game:</strong> At any point during an evening session, stand up and declare "I call an Emergency Panchayat!" Name your target. An immediate accusation and vote is held.<br><br>This bypasses the one-vote-per-evening rule.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Tracker</div>
+            <p class="print-card-ability"><strong>Once per day:</strong> Approach the GM privately and name a camp location (e.g. "the fire pit," "the supply shed"). The GM tells you if a Clue Token is there and gives it to you privately.<br><br>Share the information or keep it to yourself.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Vaidya</div>
+            <p class="print-card-ability"><strong>Once per game:</strong> When the GM announces an elimination, you may immediately stand and say "I can save them!" That player returns as a Living Ghost: their role is public, they can vote, and their night action is restored.<br><br>Decide instantly — you cannot wait.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Journalist</div>
+            <p class="print-card-ability"><strong>Each morning:</strong> Write an anonymous Gazette Note naming one suspect and pin it to the Notice Board. If your named suspect is later confirmed Maneater-faction, the GM gives you one bonus piece of private information.<br><br>3 false accusations = lose your vote for one evening.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card">
+            <div class="print-card-faction">🌿 Hunter's Camp</div>
+            <div class="print-card-name">The Villager</div>
+            <p class="print-card-ability">You are a villager of Kumali. You have no special ability.<br><br><strong>Your power is your voice.</strong> Debate with passion. Read the people around you. Convince others. The Maneater hides behind silence — deny them that silence.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card" style="border-color:var(--blood);">
+            <div class="print-card-faction" style="color:var(--blood);">🐯 Maneater's Ring</div>
+            <div class="print-card-name">The Maneater</div>
+            <p class="print-card-ability"><strong>Each night:</strong> Physically place a Kill Token under your target's sleeping place before dawn. Also submit the name to the GM by note.<br><br><strong>Once per game — Phantom Strike:</strong> Deliver two Kill Tokens in one night.<br><br>You know your Poacher ally's identity.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+          <div class="print-card" style="border-color:var(--blood);">
+            <div class="print-card-faction" style="color:var(--blood);">🐯 Maneater's Ring</div>
+            <div class="print-card-name">The Poacher</div>
+            <p class="print-card-ability"><strong>Each night (optional):</strong> Name one Cover Target by note to the GM. If the Shikari investigates that player tonight, they receive a false "Hunter's Camp" result.<br><br><strong>Once per game — Remove Evidence:</strong> Tell the GM one location. Any Clue Token there is destroyed before the Tracker can find it.<br><br>Find a way to signal the Maneater on Day 1.</p>
+            <div class="print-card-secret">KEEP SECRET</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: GM GUIDE -->
+    <div id="tab-gm" class="tab-panel">
+      <h4>For the Narrator Only</h4>
+      <h2>Game Master's Field Notes</h2>
+      <div class="section-divider"><hr><span>🗺️</span><hr></div>
+
+      <div class="info-box">
+        <strong>Your Role:</strong> You are the Narrator — the voice of the jungle, the Commissioner's ghost. You resolve night actions, plant clues, introduce events, and keep the game's atmosphere taut. You <em>never</em> reveal faction identities unprompted, even under pressure. You are the forest: impartial, patient, inevitable.
+      </div>
+
+      <h3>Pre-Game Preparation (1–2 Hours Before Day 0)</h3>
+      <ul class="bullet-list">
+        <li>Prepare sealed Role Envelopes. Shuffle the Maneater and Poacher cards so even you don't know exactly who has them until they submit their Night 0 coordination note.</li>
+        <li>Hide 14–16 Clue Tokens across the camp (see samples below). Note the locations in your GM notebook — you'll reseed 4–5 new ones each night while players sleep.</li>
+        <li>Set up the Notice Board with "The Commissioner's Despatch" already posted.</li>
+        <li>Prepare 5–6 Event Cards, face-down in your notebook.</li>
+        <li>Identify 3–4 good "investigation locations" for the Tracker to search (e.g. near the kitchen, by the water source, forest edge, fire pit).</li>
+      </ul>
+
+      <h3>Sample Clue Tokens</h3>
+      <p>Write these on small folded notes and hide them around camp. Make some useful, some misleading:</p>
+      <div class="event-card">
+        <div class="event-card-title">Clue: Footprints Near the Supply Shed</div>
+        <p class="event-card-effect">"Fresh boot-prints, size large, found circling the supply shed between 10pm and midnight. The steps pause near the eastern wall and then move directly toward the camp perimeter."</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">Clue: A Torn Piece of Cloth</div>
+        <p class="event-card-effect">"A scrap of dark green fabric caught on a thorn near the forest edge. Someone passed here in a hurry. The colour does not match any uniform — this is civilian clothing."</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">Clue: The Patwari's Ledger</div>
+        <p class="event-card-effect">"A page torn from the local land records. One name appears three times with annotations: 'paid,' 'paid,' 'silent.' The name is difficult to read — but the initial is clear."</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">Clue: A Whisper Overheard (Misleading)</div>
+        <p class="event-card-effect">"Two players were seen speaking in hushed tones near the water tank after midnight. Their words were not heard. This note reports only that they were there — nothing more."</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">Clue: The Empty Birdcage</div>
+        <p class="event-card-effect">"A carrier pigeon cage found open and empty. The birds are used to send messages out of camp. Someone has already sent word — to whom, and why, is not recorded here."</p>
+      </div>
+
+      <div class="gm-note">
+        <p style="font-size:13px;margin:0;">Tailor 2–3 clues specifically to the actual Maneater or Poacher's player. For example, if the Maneater is wearing a red jacket, a clue about "a red sleeve seen near the forest edge" rewards good observation. This is what makes the debrief feel satisfying.</p>
+      </div>
+
+      <h3>Event Cards — Drop These to Shake Things Up</h3>
+      <p>Play one Event Card per day (or when the game stalls). Read aloud to all players at the fire.</p>
+
+      <div class="event-card">
+        <div class="event-card-title">🌩️ Event: The Mahout's Warning</div>
+        <p class="event-card-effect"><em>"A mahout from the next village arrives at dusk with news: a hunter was seen offering silver coins to a known poacher near Kumali the night before camp opened. The mahout cannot identify the hunter — but says he was tall, and wore a distinctive hat."</em> — GM selects one player at random to be described (innocent or guilty).</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">🔫 Event: The Missing Rifle</div>
+        <p class="event-card-effect"><em>"One hunting rifle has gone missing from the gun rack. The rack was last checked two hours ago. All players are asked to account for their location at that time."</em> — Forces a round of alibi-building.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">🪤 Event: The Sprung Trap</div>
+        <p class="event-card-effect"><em>"A trap set by the Forest Guard last night was found deliberately sprung and moved. Whoever sprung it left behind a partial bootprint."</em> — GM reveals that the Forest Guard's protection last night was partially compromised (the kill was only blocked on a coin-flip basis; re-resolve if needed).</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">📬 Event: The Intercepted Letter</div>
+        <p class="event-card-effect"><em>"A letter addressed to an unknown recipient was intercepted at the camp boundary. It reads only: 'The shikari suspects you. Change the plan.' The handwriting is shaky, written in haste."</em> — The Maneater's Ring privately gets one free Poacher Cover tonight (regardless of their normal limit).</p>
+      </div>
+      <div class="event-card">
+        <div class="event-card-title">👻 Event: The Ghost of Kumali</div>
+        <p class="event-card-effect"><em>"The village elder visits camp and claims she has seen the face of the killer — a face she recognises from the camp itself. She will not name them. But she will answer one yes-or-no question from any player."</em> — The GM (as the Elder) answers one yes/no question truthfully about any player's faction.</p>
+      </div>
+
+      <h3>Pacing the Game</h3>
+      <ul class="bullet-list">
+        <li><strong>Day 1:</strong> Let paranoia build slowly. Don't push for a quick vote. The first Panchayat should be inconclusive or result in an innocent being banished — this raises stakes and generates guilt.</li>
+        <li><strong>Day 2:</strong> If the Hunters are dominating, let the Maneater use Phantom Strike. If the Maneater is dominating, drop a generous Clue Token near a key Hunter role.</li>
+        <li><strong>Day 3:</strong> End with drama. If the game is nearly decided, let it conclude cleanly. If it's tight, add the Ghost of Kumali event card.</li>
+        <li><strong>The Maneater's job:</strong> Remind the Maneater player during setup that their best tool is to actively accuse others — including their own Poacher — to seem trustworthy. The most memorable games have Maneaters who led the debate.</li>
+      </ul>
+
+      <div class="gm-note">
+        <p style="font-size:13px;margin:0;"><strong>The Golden GM Rule:</strong> Your job is not to make the Maneater win or the Hunters win. Your job is to make the story feel inevitable in hindsight. Every clue you plant, every event you play, should feel like it <em>was always there</em> — waiting to be found.</p>
+      </div>
+
+      <h3>Quick Reference — Night Action Resolution</h3>
+      <table class="player-count-table">
+        <thead>
+          <tr><th>Situation</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Maneater targets Player A; Guard protects Player A</td><td>Kill blocked. No elimination. Guard does not learn this.</td></tr>
+          <tr><td>Shikari investigates Player A; Poacher covered Player A</td><td>Shikari receives false "Hunter's Camp" result.</td></tr>
+          <tr><td>Maneater targets themselves (illegal)</td><td>GM ignores. Maneater loses their kill that night.</td></tr>
+          <tr><td>Phantom Strike: two targets, one guarded</td><td>Only the unguarded target is eliminated.</td></tr>
+          <tr><td>Guard protects a Maneater-faction member</td><td>Resolves normally. Guard does not learn the faction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end tabs-wrapper -->
+
+  <div style="text-align:center;padding:30px 20px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:rgba(200,180,120,0.4);text-transform:uppercase;">
+    The Maneater of Kumali &nbsp;·&nbsp; A Jungle Camp Game &nbsp;·&nbsp; Inspired by Jim Corbett
+  </div>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  function toggleAccordion(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // close all
+    document.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    if (!isOpen) {
+      btn.classList.add('open');
+      content.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
